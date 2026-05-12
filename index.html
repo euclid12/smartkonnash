@@ -1,0 +1,906 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Konnash — Your Smart Finance Tracker</title>
+  <meta name="description" content="Track income, expenses, and savings for personal and business — beautifully. Available on iOS." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --emerald: #10b981;
+      --emerald-light: #34d399;
+      --emerald-dim: rgba(16,185,129,0.12);
+      --dark: #0a1a10;
+      --card: #0f2318;
+      --card2: #162d1e;
+      --text: #ffffff;
+      --text-sec: #9ca3af;
+      --red: #ef4444;
+      --blue: #3b82f6;
+      --radius: 20px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--dark);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 6vw;
+      background: rgba(10,26,16,0.85);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(16,185,129,0.12);
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+
+    .nav-logo-icon {
+      width: 36px; height: 36px;
+      background: var(--emerald);
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 18px;
+    }
+
+    .nav-logo-text {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--text);
+      letter-spacing: -0.5px;
+    }
+
+    .nav-logo-text span { color: var(--emerald); }
+
+    .nav-cta {
+      background: var(--emerald);
+      color: #000;
+      font-weight: 700;
+      font-size: 14px;
+      padding: 10px 22px;
+      border-radius: 50px;
+      text-decoration: none;
+      transition: opacity .2s;
+    }
+    .nav-cta:hover { opacity: .85; }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 120px 6vw 80px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -200px; left: 50%;
+      transform: translateX(-50%);
+      width: 800px; height: 800px;
+      background: radial-gradient(circle, rgba(16,185,129,0.18) 0%, transparent 65%);
+      pointer-events: none;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--emerald-dim);
+      border: 1px solid rgba(16,185,129,0.3);
+      color: var(--emerald-light);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 16px;
+      border-radius: 50px;
+      margin-bottom: 28px;
+      letter-spacing: 0.4px;
+    }
+
+    .hero h1 {
+      font-size: clamp(40px, 7vw, 76px);
+      font-weight: 900;
+      letter-spacing: -2px;
+      line-height: 1.05;
+      max-width: 820px;
+      margin-bottom: 24px;
+    }
+
+    .hero h1 em {
+      font-style: normal;
+      color: var(--emerald);
+    }
+
+    .hero-sub {
+      font-size: clamp(16px, 2vw, 20px);
+      color: var(--text-sec);
+      max-width: 520px;
+      margin-bottom: 48px;
+      font-weight: 400;
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-bottom: 72px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--emerald);
+      color: #000;
+      font-weight: 800;
+      font-size: 16px;
+      padding: 16px 32px;
+      border-radius: 50px;
+      text-decoration: none;
+      transition: transform .2s, box-shadow .2s;
+      box-shadow: 0 8px 32px rgba(16,185,129,0.35);
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(16,185,129,0.45); }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--text-sec);
+      font-weight: 600;
+      font-size: 15px;
+      text-decoration: none;
+      padding: 16px 24px;
+      border-radius: 50px;
+      border: 1px solid rgba(255,255,255,0.12);
+      transition: border-color .2s, color .2s;
+    }
+    .btn-ghost:hover { border-color: var(--emerald); color: var(--text); }
+
+    /* ── PHONE MOCKUP ── */
+    .phone-wrap {
+      position: relative;
+      display: inline-block;
+    }
+
+    .phone {
+      width: 280px;
+      background: var(--card);
+      border-radius: 48px;
+      border: 2px solid rgba(255,255,255,0.1);
+      padding: 14px;
+      box-shadow: 0 40px 80px rgba(0,0,0,0.6), 0 0 0 1px rgba(16,185,129,0.1);
+      position: relative;
+    }
+
+    .phone-notch {
+      width: 90px; height: 28px;
+      background: #000;
+      border-radius: 0 0 20px 20px;
+      margin: 0 auto 14px;
+    }
+
+    .phone-screen {
+      background: var(--dark);
+      border-radius: 36px;
+      padding: 16px;
+      min-height: 500px;
+    }
+
+    .phone-stat-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .phone-stat {
+      flex: 1;
+      background: var(--card2);
+      border-radius: 16px;
+      padding: 14px 12px;
+    }
+
+    .phone-stat-label {
+      font-size: 9px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--text-sec);
+      margin-bottom: 6px;
+    }
+
+    .phone-stat-val {
+      font-size: 20px;
+      font-weight: 900;
+      letter-spacing: -0.8px;
+    }
+
+    .green { color: var(--emerald-light); }
+    .red   { color: var(--red); }
+    .blue  { color: var(--blue); }
+
+    .phone-chart {
+      background: var(--card2);
+      border-radius: 16px;
+      padding: 14px 12px;
+      margin-bottom: 10px;
+    }
+
+    .phone-chart-title {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--text-sec);
+      margin-bottom: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+    }
+
+    .phone-bars {
+      display: flex;
+      align-items: flex-end;
+      gap: 6px;
+      height: 60px;
+    }
+
+    .bar-group { display: flex; gap: 2px; align-items: flex-end; flex: 1; }
+    .bar { width: 6px; border-radius: 3px 3px 0 0; }
+
+    .phone-list { display: flex; flex-direction: column; gap: 6px; }
+
+    .phone-list-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--card2);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+
+    .phone-list-dot {
+      width: 28px; height: 28px;
+      border-radius: 14px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 13px;
+      flex-shrink: 0;
+    }
+
+    .phone-list-info { flex: 1; }
+    .phone-list-name { font-size: 11px; font-weight: 700; }
+    .phone-list-date { font-size: 9px; color: var(--text-sec); margin-top: 1px; }
+    .phone-list-amt  { font-size: 12px; font-weight: 800; }
+
+    /* ── SECTION BASE ── */
+    section { padding: 100px 6vw; }
+
+    .section-tag {
+      display: inline-block;
+      background: var(--emerald-dim);
+      color: var(--emerald);
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      padding: 6px 14px;
+      border-radius: 50px;
+      margin-bottom: 20px;
+    }
+
+    h2 {
+      font-size: clamp(28px, 4vw, 46px);
+      font-weight: 900;
+      letter-spacing: -1.5px;
+      line-height: 1.1;
+      margin-bottom: 16px;
+    }
+
+    h2 em { font-style: normal; color: var(--emerald); }
+
+    .section-sub {
+      font-size: 17px;
+      color: var(--text-sec);
+      max-width: 520px;
+      line-height: 1.7;
+    }
+
+    /* ── FEATURES ── */
+    .features { background: transparent; }
+
+    .features-header { text-align: center; margin-bottom: 64px; }
+    .features-header .section-sub { margin: 0 auto; }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .feature-card {
+      background: var(--card);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: var(--radius);
+      padding: 32px 28px;
+      transition: border-color .25s, transform .25s;
+    }
+    .feature-card:hover { border-color: rgba(16,185,129,0.35); transform: translateY(-4px); }
+
+    .feature-icon {
+      width: 52px; height: 52px;
+      border-radius: 16px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 24px;
+      margin-bottom: 20px;
+    }
+
+    .feature-card h3 {
+      font-size: 18px;
+      font-weight: 800;
+      margin-bottom: 10px;
+      letter-spacing: -0.4px;
+    }
+
+    .feature-card p {
+      font-size: 14px;
+      color: var(--text-sec);
+      line-height: 1.7;
+    }
+
+    /* ── STATS ── */
+    .stats {
+      display: flex;
+      justify-content: center;
+      gap: 40px;
+      flex-wrap: wrap;
+      padding: 60px 6vw;
+      border-top: 1px solid rgba(255,255,255,0.06);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .stat-item { text-align: center; }
+
+    .stat-number {
+      font-size: 42px;
+      font-weight: 900;
+      letter-spacing: -2px;
+      color: var(--emerald);
+    }
+
+    .stat-label {
+      font-size: 14px;
+      color: var(--text-sec);
+      font-weight: 500;
+      margin-top: 4px;
+    }
+
+    /* ── HOW IT WORKS ── */
+    .how {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .steps { display: flex; flex-direction: column; gap: 36px; }
+
+    .step {
+      display: flex;
+      gap: 20px;
+      align-items: flex-start;
+    }
+
+    .step-num {
+      width: 40px; height: 40px;
+      border-radius: 12px;
+      background: var(--emerald-dim);
+      border: 1px solid rgba(16,185,129,0.3);
+      color: var(--emerald);
+      font-weight: 800;
+      font-size: 16px;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .step-body h3 { font-size: 17px; font-weight: 800; margin-bottom: 6px; }
+    .step-body p  { font-size: 14px; color: var(--text-sec); line-height: 1.6; }
+
+    .how-visual {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    /* ── LANGUAGES ── */
+    .langs {
+      text-align: center;
+      padding: 80px 6vw;
+    }
+
+    .lang-pills {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 40px;
+    }
+
+    .lang-pill {
+      background: var(--card);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 50px;
+      padding: 10px 22px;
+      font-size: 15px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: border-color .2s;
+    }
+    .lang-pill:hover { border-color: var(--emerald); }
+
+    /* ── CTA ── */
+    .cta-section {
+      text-align: center;
+      padding: 100px 6vw;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-section::before {
+      content: '';
+      position: absolute;
+      bottom: -200px; left: 50%;
+      transform: translateX(-50%);
+      width: 700px; height: 700px;
+      background: radial-gradient(circle, rgba(16,185,129,0.15) 0%, transparent 65%);
+      pointer-events: none;
+    }
+
+    .cta-section h2 { margin-bottom: 16px; }
+    .cta-section .section-sub { margin: 0 auto 48px; }
+
+    .appstore-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      background: var(--text);
+      color: #000;
+      font-weight: 800;
+      font-size: 16px;
+      padding: 16px 36px;
+      border-radius: 50px;
+      text-decoration: none;
+      transition: opacity .2s, transform .2s;
+      box-shadow: 0 8px 30px rgba(255,255,255,0.15);
+    }
+    .appstore-btn:hover { opacity: .9; transform: translateY(-2px); }
+
+    .appstore-btn svg { flex-shrink: 0; }
+
+    /* ── FOOTER ── */
+    footer {
+      border-top: 1px solid rgba(255,255,255,0.07);
+      padding: 40px 6vw;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .footer-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+
+    .footer-logo-icon {
+      width: 30px; height: 30px;
+      background: var(--emerald);
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 15px;
+    }
+
+    .footer-logo-text {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 28px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a {
+      color: var(--text-sec);
+      font-size: 14px;
+      font-weight: 500;
+      text-decoration: none;
+      transition: color .2s;
+    }
+    .footer-links a:hover { color: var(--text); }
+
+    .footer-copy {
+      color: var(--text-sec);
+      font-size: 13px;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      .how { grid-template-columns: 1fr; gap: 48px; }
+      .how-visual { display: none; }
+      footer { flex-direction: column; align-items: flex-start; }
+      nav .nav-cta { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#">
+    <div class="nav-logo-icon">📒</div>
+    <span class="nav-logo-text">Smart <span>Konnash</span></span>
+  </a>
+  <a class="nav-cta" href="https://apps.apple.com/app/id6768036641" target="_blank" rel="noopener">Download Free</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-badge">📱 Now on the App Store</div>
+  <h1>Your finances,<br /><em>finally organised.</em></h1>
+  <p class="hero-sub">Track income, expenses, and savings — for personal life and business — in one beautiful, fast app.</p>
+
+  <div class="hero-actions">
+    <a class="btn-primary" href="https://apps.apple.com/app/id6768036641" target="_blank" rel="noopener">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+      Download on the App Store
+    </a>
+    <a class="btn-ghost" href="#features">
+      See features
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+    </a>
+  </div>
+
+  <!-- Phone mockup -->
+  <div class="phone-wrap">
+    <div class="phone">
+      <div class="phone-notch"></div>
+      <div class="phone-screen">
+
+        <!-- Stats row -->
+        <div class="phone-stat-row">
+          <div class="phone-stat">
+            <div class="phone-stat-label">Income</div>
+            <div class="phone-stat-val green">+4.2k</div>
+          </div>
+          <div class="phone-stat">
+            <div class="phone-stat-label">Expenses</div>
+            <div class="phone-stat-val red">−1.8k</div>
+          </div>
+          <div class="phone-stat">
+            <div class="phone-stat-label">Savings</div>
+            <div class="phone-stat-val blue">2.4k</div>
+          </div>
+        </div>
+
+        <!-- Bar chart -->
+        <div class="phone-chart">
+          <div class="phone-chart-title">Monthly Overview</div>
+          <div class="phone-bars">
+            <div class="bar-group">
+              <div class="bar" style="height:38px;background:#10b981"></div>
+              <div class="bar" style="height:18px;background:#ef4444"></div>
+              <div class="bar" style="height:22px;background:#3b82f6"></div>
+            </div>
+            <div class="bar-group">
+              <div class="bar" style="height:52px;background:#10b981"></div>
+              <div class="bar" style="height:24px;background:#ef4444"></div>
+              <div class="bar" style="height:30px;background:#3b82f6"></div>
+            </div>
+            <div class="bar-group">
+              <div class="bar" style="height:44px;background:#10b981"></div>
+              <div class="bar" style="height:32px;background:#ef4444"></div>
+              <div class="bar" style="height:14px;background:#3b82f6"></div>
+            </div>
+            <div class="bar-group">
+              <div class="bar" style="height:60px;background:#10b981"></div>
+              <div class="bar" style="height:22px;background:#ef4444"></div>
+              <div class="bar" style="height:40px;background:#3b82f6"></div>
+            </div>
+            <div class="bar-group">
+              <div class="bar" style="height:48px;background:#10b981"></div>
+              <div class="bar" style="height:28px;background:#ef4444"></div>
+              <div class="bar" style="height:22px;background:#3b82f6"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Recent list -->
+        <div class="phone-list">
+          <div class="phone-list-item">
+            <div class="phone-list-dot" style="background:rgba(16,185,129,0.2)">🛒</div>
+            <div class="phone-list-info">
+              <div class="phone-list-name">Groceries</div>
+              <div class="phone-list-date">Today</div>
+            </div>
+            <div class="phone-list-amt red">−$42</div>
+          </div>
+          <div class="phone-list-item">
+            <div class="phone-list-dot" style="background:rgba(16,185,129,0.2)">💼</div>
+            <div class="phone-list-info">
+              <div class="phone-list-name">Freelance</div>
+              <div class="phone-list-date">Yesterday</div>
+            </div>
+            <div class="phone-list-amt green">+$800</div>
+          </div>
+          <div class="phone-list-item">
+            <div class="phone-list-dot" style="background:rgba(239,68,68,0.2)">⚡</div>
+            <div class="phone-list-info">
+              <div class="phone-list-name">Utilities</div>
+              <div class="phone-list-date">May 10</div>
+            </div>
+            <div class="phone-list-amt red">−$95</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stat-item">
+    <div class="stat-number">5+</div>
+    <div class="stat-label">Languages supported</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-number">∞</div>
+    <div class="stat-label">Transactions to track</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-number">2</div>
+    <div class="stat-label">Modes: Personal & Business</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-number">100%</div>
+    <div class="stat-label">Offline — your data stays local</div>
+  </div>
+</div>
+
+<!-- FEATURES -->
+<section class="features" id="features">
+  <div class="features-header">
+    <div class="section-tag">Features</div>
+    <h2>Everything you need to<br /><em>stay on top of money</em></h2>
+    <p class="section-sub">Built for individuals and small businesses — one app, two powerful modes.</p>
+  </div>
+
+  <div class="features-grid">
+
+    <div class="feature-card">
+      <div class="feature-icon" style="background:rgba(16,185,129,0.15)">📊</div>
+      <h3>Visual Dashboards</h3>
+      <p>Beautiful bar charts and donut charts break your spending down daily, monthly, or yearly at a glance.</p>
+    </div>
+
+    <div class="feature-card">
+      <div class="feature-icon" style="background:rgba(59,130,246,0.15)">💼</div>
+      <h3>Personal & Business</h3>
+      <p>Switch between personal and business views instantly. Track client revenue, invoices, and business costs separately.</p>
+    </div>
+
+    <div class="feature-card">
+      <div class="feature-icon" style="background:rgba(245,158,11,0.15)">🏷️</div>
+      <h3>Smart Categories</h3>
+      <p>Organize every transaction with custom categories. See exactly where your money goes with color-coded breakdowns.</p>
+    </div>
+
+    <div class="feature-card">
+      <div class="feature-icon" style="background:rgba(139,92,246,0.15)">📅</div>
+      <h3>Planned Expenses</h3>
+      <p>Schedule future expenses and income. Stay ahead of bills and recurring payments with countdown reminders.</p>
+    </div>
+
+    <div class="feature-card">
+      <div class="feature-icon" style="background:rgba(239,68,68,0.15)">📤</div>
+      <h3>Export Reports</h3>
+      <p>Generate PDF or JSON reports for any date range — perfect for accountants, tax season, or your own records.</p>
+    </div>
+
+    <div class="feature-card">
+      <div class="feature-icon" style="background:rgba(16,185,129,0.15)">🌍</div>
+      <h3>Multi-Language & RTL</h3>
+      <p>Full support for Arabic (with RTL layout), English, French, Spanish, and Swedish. Use the app in your language.</p>
+    </div>
+
+    <div class="feature-card">
+      <div class="feature-icon" style="background:rgba(59,130,246,0.15)">💱</div>
+      <h3>Any Currency</h3>
+      <p>Set your preferred currency and see all amounts displayed correctly — from USD to MAD and beyond.</p>
+    </div>
+
+    <div class="feature-card">
+      <div class="feature-icon" style="background:rgba(245,158,11,0.15)">🌙</div>
+      <h3>Dark & Light Mode</h3>
+      <p>A stunning dark theme by default, or switch to light mode — or follow your system preference automatically.</p>
+    </div>
+
+    <div class="feature-card">
+      <div class="feature-icon" style="background:rgba(16,185,129,0.15)">🔒</div>
+      <h3>Fully Offline</h3>
+      <p>All your data lives on your device. No account required, no cloud sync — complete privacy by design.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section style="padding: 100px 6vw;">
+  <div class="how">
+    <div>
+      <div class="section-tag">How it works</div>
+      <h2>Up and running<br /><em>in minutes</em></h2>
+      <p class="section-sub" style="margin-bottom:48px">No account, no setup complexity. Just open the app and start tracking.</p>
+
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-body">
+            <h3>Add your first transaction</h3>
+            <p>Tap the "+" button, enter the amount, pick a category, and set the date. Done in under 10 seconds.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-body">
+            <h3>Watch your overview update</h3>
+            <p>Your dashboard instantly reflects your income, expenses, and savings. Charts update in real-time.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div class="step-body">
+            <h3>Plan ahead & export</h3>
+            <p>Schedule upcoming bills, review category breakdowns, and export reports whenever you need them.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="how-visual">
+      <!-- Second phone mockup — category donut style -->
+      <div class="phone">
+        <div class="phone-notch"></div>
+        <div class="phone-screen">
+          <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:#9ca3af;margin-bottom:14px">Spending by Category</div>
+
+          <!-- Donut ring (CSS) -->
+          <div style="display:flex;justify-content:center;margin-bottom:16px">
+            <div style="position:relative;width:120px;height:120px">
+              <svg viewBox="0 0 100 100" width="120" height="120">
+                <circle cx="50" cy="50" r="38" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="12"/>
+                <circle cx="50" cy="50" r="38" fill="none" stroke="#10b981" stroke-width="12"
+                  stroke-dasharray="95 238.76" stroke-dashoffset="0" transform="rotate(-90 50 50)" stroke-linecap="round"/>
+                <circle cx="50" cy="50" r="38" fill="none" stroke="#f59e0b" stroke-width="12"
+                  stroke-dasharray="60 238.76" stroke-dashoffset="-95" transform="rotate(-90 50 50)" stroke-linecap="round"/>
+                <circle cx="50" cy="50" r="38" fill="none" stroke="#3b82f6" stroke-width="12"
+                  stroke-dasharray="48 238.76" stroke-dashoffset="-155" transform="rotate(-90 50 50)" stroke-linecap="round"/>
+                <circle cx="50" cy="50" r="38" fill="none" stroke="#ef4444" stroke-width="12"
+                  stroke-dasharray="35 238.76" stroke-dashoffset="-203" transform="rotate(-90 50 50)" stroke-linecap="round"/>
+              </svg>
+              <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center">
+                <div style="font-size:8px;color:#9ca3af;font-weight:700;text-transform:uppercase">Total</div>
+                <div style="font-size:16px;font-weight:900;letter-spacing:-0.5px">$2.4k</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Legend -->
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <div style="display:flex;align-items:center;gap:8px">
+              <div style="width:10px;height:4px;background:#10b981;border-radius:2px;flex-shrink:0"></div>
+              <span style="font-size:11px;font-weight:700;flex:1">Food & Grocery</span>
+              <span style="font-size:11px;font-weight:800;color:#10b981">40%</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px">
+              <div style="width:10px;height:4px;background:#f59e0b;border-radius:2px;flex-shrink:0"></div>
+              <span style="font-size:11px;font-weight:700;flex:1">Shopping</span>
+              <span style="font-size:11px;font-weight:800;color:#f59e0b">25%</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px">
+              <div style="width:10px;height:4px;background:#3b82f6;border-radius:2px;flex-shrink:0"></div>
+              <span style="font-size:11px;font-weight:700;flex:1">Transport</span>
+              <span style="font-size:11px;font-weight:800;color:#3b82f6">20%</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px">
+              <div style="width:10px;height:4px;background:#ef4444;border-radius:2px;flex-shrink:0"></div>
+              <span style="font-size:11px;font-weight:700;flex:1">Utilities</span>
+              <span style="font-size:11px;font-weight:800;color:#ef4444">15%</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LANGUAGES -->
+<section class="langs">
+  <div class="section-tag">Global</div>
+  <h2>Built for the <em>whole world</em></h2>
+  <p class="section-sub" style="margin:0 auto">Full right-to-left support for Arabic speakers, with four more languages and counting.</p>
+  <div class="lang-pills">
+    <div class="lang-pill">🇸🇦 العربية</div>
+    <div class="lang-pill">🇬🇧 English</div>
+    <div class="lang-pill">🇫🇷 Français</div>
+    <div class="lang-pill">🇪🇸 Español</div>
+    <div class="lang-pill">🇸🇪 Svenska</div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="section-tag">Download</div>
+  <h2>Start tracking today.<br /><em>It's free.</em></h2>
+  <p class="section-sub">No account, no subscription required to get started. Download Smart Konnash and take control of your finances.</p>
+  <a class="appstore-btn" href="https://apps.apple.com/app/id6768036641" target="_blank" rel="noopener">
+    <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+    Download on the App Store
+  </a>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <a class="footer-logo" href="#">
+    <div class="footer-logo-icon">📒</div>
+    <span class="footer-logo-text">Smart Konnash</span>
+  </a>
+
+  <div class="footer-links">
+    <a href="https://apps.apple.com/app/id6768036641" target="_blank" rel="noopener">App Store</a>
+    <a href="#features">Features</a>
+    <a href="#privacy">Privacy Policy</a>
+    <a href="#terms">Terms of Use</a>
+  </div>
+
+  <div class="footer-copy">© 2025 Smart Konnash. All rights reserved.</div>
+</footer>
+
+</body>
+</html>
